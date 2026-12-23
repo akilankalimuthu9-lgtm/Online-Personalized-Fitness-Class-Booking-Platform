@@ -1,0 +1,1 @@
+import {Router} from "express";import {list,markRead} from "../controllers/notificationController.js";import {protect} from "../middleware/auth.js";const r=Router();r.use(protect);r.get("/",list);r.patch("/:id/read",markRead);export default r;

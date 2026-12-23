@@ -1,0 +1,1 @@
+import {Router} from "express";import {createOrder,verifyPayment} from "../controllers/paymentController.js";import {protect} from "../middleware/auth.js";const r=Router();r.post("/order",protect,createOrder);r.post("/verify",protect,verifyPayment);export default r;

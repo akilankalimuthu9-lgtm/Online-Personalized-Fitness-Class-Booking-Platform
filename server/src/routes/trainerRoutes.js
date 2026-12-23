@@ -1,0 +1,1 @@
+import {Router} from "express";import {list,getMine,upsertMine} from "../controllers/trainerController.js";import {protect,allow} from "../middleware/auth.js";const r=Router();r.get("/",list);r.get("/me",protect,allow("trainer","admin"),getMine);r.put("/me",protect,allow("trainer","admin"),upsertMine);export default r;

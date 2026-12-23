@@ -1,0 +1,1 @@
+import {Router} from "express";import {list,create,update,remove} from "../controllers/classController.js";import {protect,allow} from "../middleware/auth.js";const r=Router();r.get("/",list);r.post("/",protect,allow("trainer","admin"),create);r.put("/:id",protect,allow("trainer","admin"),update);r.delete("/:id",protect,allow("trainer","admin"),remove);export default r;

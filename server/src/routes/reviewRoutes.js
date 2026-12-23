@@ -1,0 +1,1 @@
+import {Router} from "express";import {list,create,respond} from "../controllers/reviewController.js";import {protect,allow} from "../middleware/auth.js";const r=Router();r.get("/trainer/:trainerId",list);r.post("/",protect,create);r.patch("/:id/respond",protect,allow("trainer","admin"),respond);export default r;
